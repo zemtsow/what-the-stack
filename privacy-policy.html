@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - WhatTheStack</title>
+    <title>Privacy Policy - What The Stack</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 800px;
+            max-width: 900px;
             margin: 40px auto;
             padding: 0 20px;
             line-height: 1.6;
@@ -22,6 +22,9 @@
             border-bottom: 2px solid #ccc;
             padding-bottom: 10px;
         }
+        h2 {
+            margin-top: 1.8em;
+        }
         p {
             margin-bottom: 1em;
         }
@@ -29,6 +32,28 @@
             background: #eee;
             padding: 2px 4px;
             border-radius: 3px;
+            font-size: 0.9em;
+            word-break: break-word;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 1.5em;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #fff;
+            font-size: 0.92em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #eee;
+            color: #222;
         }
         .contact {
             margin-top: 40px;
@@ -39,26 +64,169 @@
 </head>
 <body>
     <h1>Privacy Policy</h1>
-    <p><strong>WhatTheStack</strong></p>
-    <p><strong>Last updated:</strong> April 30, 2025</p>
+    <p><strong>What The Stack</strong></p>
+    <p><strong>Last updated:</strong> December 17, 2026</p>
 
-    <h2>Data Collection</h2>
-    <p>The WhatTheStack Chrome extension does <strong>NOT</strong> collect, store, or transmit any of the following:</p>
+    <p>What The Stack ("the extension") is a browser extension published by Nikolay Zemsov. This policy explains what data the extension handles, where it goes and how you can control it.</p>
+
+    <h2>Summary</h2>
     <ul>
-        <li>Personal user data</li>
-        <li>Browsing history or visited URLs</li>
-        <li>Cookies, IP addresses, or technical identifiers</li>
-        <li>Usage analytics or metrics</li>
+        <li>The extension reads the files of the sites you visit (page content, scripts, response headers) only to detect the technologies they use and to check them for known vulnerabilities. This content is processed <strong>on your device</strong> and is never sent to us or anyone else.</li>
+        <li>Only the limited items listed in "Data sent over the network" below leave your device.</li>
+        <li>The only credentials the extension handles are the proxy usernames and passwords you enter yourself. They are kept on your device and are used only to connect to the proxy you chose.</li>
+        <li>We do not run servers for the extension. There are <strong>no accounts, no analytics, no advertising and no tracking</strong>.</li>
+        <li>We do <strong>not sell</strong> data and do not transfer it for purposes unrelated to the extension's features.</li>
+        <li>A few features make network requests to third-party services. They are listed below, and each one can be turned off in Settings.</li>
     </ul>
-    <p>All functionality runs locally in the user's browser. The extension does <strong>not</strong> communicate with any external servers.</p>
-    <p>Its only function is to detect the technology stack of the currently viewed website based on publicly accessible data (e.g., HTTP headers, DOM structure).</p>
 
-    <h2>Data Security</h2>
-    <p>Since no personal data is collected or transmitted, there are no associated security risks or vulnerabilities related to user data.</p>
+    <h2>Data processed on your device</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Why</th>
+                    <th>Where it is kept</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Page content: DOM, script URLs, meta tags, cookie names (never cookie values), JavaScript framework objects, component state, props and refs</td>
+                    <td>to detect technologies and to show the DevTools profiler</td>
+                    <td>in memory while the page is open; detected technologies are cached per site in <code>chrome.storage.local</code> (24 hours by default, configurable)</td>
+                </tr>
+                <tr>
+                    <td>Response headers of pages (for example <code>Server</code>, <code>X-Powered-By</code>)</td>
+                    <td>to detect server-side technologies</td>
+                    <td>processed in memory; results are cached as above</td>
+                </tr>
+                <tr>
+                    <td>Request and response sizes and network error codes per tab; for requests the page makes with <code>fetch</code> or <code>XMLHttpRequest</code>, also the URL, method, status and a truncated copy of the request and response bodies</td>
+                    <td>for the optional network monitor</td>
+                    <td>in memory only; cleared when the tab closes</td>
+                </tr>
+                <tr>
+                    <td>Video playback statistics on the current page</td>
+                    <td>to show video bitrate, only while the popup's Proxy tab is open</td>
+                    <td>in memory only</td>
+                </tr>
+                <tr>
+                    <td>Active downloads list (file name, bytes received, total size)</td>
+                    <td>to show download speed in the network monitor</td>
+                    <td>in memory only; downloads are never changed</td>
+                </tr>
+                <tr>
+                    <td>Settings</td>
+                    <td>your preferences</td>
+                    <td><code>chrome.storage.sync</code>, which Chrome syncs within your own Google account if Chrome sync is on</td>
+                </tr>
+                <tr>
+                    <td>Proxy configuration, including proxy usernames and passwords you enter</td>
+                    <td>to route sites through your proxies</td>
+                    <td><code>chrome.storage.local</code> on this device only</td>
+                </tr>
+                <tr>
+                    <td>Network mocks you create in DevTools</td>
+                    <td>to replace responses on a site while you debug it</td>
+                    <td><code>chrome.storage.local</code></td>
+                </tr>
+                <tr>
+                    <td>Form fields on the current page (names, types, current values; password values are masked)</td>
+                    <td>for the optional forms inspector, only while it is turned on</td>
+                    <td>in memory only; never stored or sent anywhere</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>You can remove cached data at any time with <strong>Settings → Clear cache</strong>. Uninstalling the extension deletes all of its stored data.</p>
+
+    <h2>Data sent over the network</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Recipient</th>
+                    <th>What is sent</th>
+                    <th>When</th>
+                    <th>How to turn off</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>OSV.dev (<code>api.osv.dev</code>), operated by Google</td>
+                    <td>package ecosystem, name and version of detected libraries (for example <code>npm next 15.2.2</code>)</td>
+                    <td>when vulnerabilities are checked</td>
+                    <td>Settings → "Check CVE via OSV.dev"</td>
+                </tr>
+                <tr>
+                    <td>Cloudflare DNS (<code>cloudflare-dns.com</code>)</td>
+                    <td>the host name of the site being checked, including sites shown in your search results when badges are turned on (even if you do not open them)</td>
+                    <td>availability checks and What The Stack Ping badges</td>
+                    <td>Settings → "Check site availability" or "Badges in search results"</td>
+                </tr>
+                <tr>
+                    <td>Cloudflare (<code>www.cloudflare.com/cdn-cgi/trace</code>)</td>
+                    <td>a plain request with no data; the response contains your public IP address and country, which are shown to you and not stored beyond a 10-minute cache</td>
+                    <td>Ping card and network monitor</td>
+                    <td>the same settings, and "Network monitor"</td>
+                </tr>
+                <tr>
+                    <td>The site being checked</td>
+                    <td>a <code>HEAD</code> or <code>GET</code> request <strong>without cookies or credentials</strong></td>
+                    <td>availability checks and Ping badges</td>
+                    <td>the same settings</td>
+                </tr>
+                <tr>
+                    <td>Google Translate (<code>translate.googleapis.com</code>, or <code>translation.googleapis.com</code> with your own API key)</td>
+                    <td>the extension's own interface strings; never page content</td>
+                    <td>only when you press "Translate again" in Settings</td>
+                    <td>do not use that button</td>
+                </tr>
+                <tr>
+                    <td>Proxy servers <strong>you</strong> configure</td>
+                    <td>traffic of the sites you route through them, and the username and password you entered for that proxy when it asks for them</td>
+                    <td>only while proxy routing is on</td>
+                    <td>turn proxy routing off</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p>In addition, when you press the replay button in DevTools, the extension sends that request again from the page you are debugging, to the same address and with the page's cookies, exactly as the page itself would. This happens only when you press the button.</p>
+    <p>Like any web request, these requests reveal your IP address to the recipient. Their handling of data is governed by their own privacy policies:</p>
+    <ul>
+        <li>OSV.dev: <a href="https://osv.dev" target="_blank" rel="noopener">https://osv.dev</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+        <li>Cloudflare: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">https://www.cloudflare.com/privacypolicy/</a></li>
+        <li>Google Translate: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></li>
+    </ul>
+
+    <h2>Proxy settings</h2>
+    <p>When you turn proxy routing on, the extension controls Chrome's proxy settings in this browser profile and takes priority over the system proxy and other proxy programs for this browser. Other programs are not changed. When you turn routing off, Chrome returns to its previous proxy settings.</p>
+
+    <h2>Permissions</h2>
+    <p>The extension asks for access to all websites because its purpose is to inspect any site you open and to add status badges to search results. The <code>webRequest</code> permission is used only to read headers, sizes and errors; it is never used to block or modify your requests.</p>
+    <ul>
+        <li><code>Access to all websites</code>: to inspect any site you open and to add status badges to search results.</li>
+        <li><code>webRequest</code>: to read response headers, request and response sizes and network errors.</li>
+        <li><code>webRequestAuthProvider</code>: to answer a proxy's authentication request with the username and password you entered for that proxy.</li>
+        <li><code>proxy</code>: to route sites through the proxies you configure.</li>
+        <li><code>storage</code>: to keep your settings, proxy configuration and the cache of detected technologies.</li>
+        <li><code>tabs</code>: to identify the tab you are working in (for example its URL) so results and the network monitor are shown for the right page.</li>
+        <li><code>scripting</code>: to run the extension's own scripts in the page to detect technologies and to show the inspector tools.</li>
+        <li><code>contextMenus</code>: to add the extension's items to the right-click menu.</li>
+        <li><code>downloads</code>: to show download speed in the network monitor (read-only; downloads are never changed).</li>
+    </ul>
+    <p>The use of information received from Google APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq" target="_blank" rel="noopener">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Data is used only to provide the extension's single purpose, is not sold, is not used for advertising, and is not used to determine creditworthiness or for lending.</p>
+
+    <h2>Children</h2>
+    <p>The extension is a developer tool and is not directed at children under 13. It does not knowingly collect data from children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be published at this address with a new "Last updated" date. Material changes will also be noted in the extension's release notes.</p>
 
     <h2>Contact</h2>
     <p class="contact">
-        If you have any questions regarding this extension or privacy policy, please contact the developer at:<br>
+        Questions about privacy:<br>
+        <strong>Developer:</strong> Nikolay Zemsov<br>
         <strong>Email:</strong> <a href="mailto:nickwebtm@gmail.com">nickwebtm@gmail.com</a>
     </p>
 </body>
